@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, Heart, Leaf, Menu, ShoppingBag, X } from 'lucide-react'
 import { BRAND } from '../../lib/config'
 import { selectCartCount } from '../../store/slices/cartSlice'
+import { AnnouncementBar } from '../sections/AnnouncementBar'
 import {
   setCartDrawerOpen,
   setMobileMenuOpen,
@@ -51,8 +52,8 @@ export function Header() {
     const menuEl = mobileMenuRef.current
     const focusables = menuEl
       ? Array.from(
-          menuEl.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
-        )
+        menuEl.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      )
       : []
 
     if (focusables.length > 0) {
@@ -117,13 +118,18 @@ export function Header() {
 
   return (
     <>
-<header
-  className={`fixed left-0 right-0 top-0 z-40 border-b transition-all duration-300 ${
-    isScrolled || isMobileMenuOpen
-      ? 'border-cream/30 bg-cream/70 shadow-header backdrop-blur-xl'
-      : 'border-transparent bg-transparent shadow-none backdrop-blur-none'
-  }`}
->
+      <header
+        className={`fixed left-0 right-0 top-0 z-40 border-b transition-all duration-300 ${isScrolled || isMobileMenuOpen
+            ? 'border-cream/30 bg-cream/70 shadow-header backdrop-blur-xl'
+            : 'border-transparent bg-transparent shadow-none backdrop-blur-none'
+          }`}
+      >
+        <div
+          className={`overflow-hidden transition-all duration-300 ${isScrolled || isMobileMenuOpen ? 'max-h-0' : 'max-h-24'
+            }`}
+        >
+          <AnnouncementBar />
+        </div>
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
           {/* Logo left: leaf icon + two-line serif lockup */}
           <Link
@@ -152,9 +158,8 @@ export function Header() {
                   <Link
                     key={item.to}
                     to={item.to}
-                    className={`text-fluid-sm font-medium transition-colors ${
-                      isActive ? 'text-matcha-dark' : 'text-ink/80 hover:text-ink'
-                    }`}
+                    className={`text-fluid-sm font-medium transition-colors ${isActive ? 'text-matcha-dark' : 'text-ink/80 hover:text-ink'
+                      }`}
                   >
                     <span className="nav-link-underline" data-active={isActive}>
                       {item.label}
@@ -169,8 +174,7 @@ export function Header() {
                   to={item.to}
                   end={item.to === '/'}
                   className={({ isActive }) =>
-                    `text-fluid-sm font-medium transition-colors ${
-                      isActive && !location.hash ? 'text-matcha-dark' : 'text-ink/80 hover:text-ink'
+                    `text-fluid-sm font-medium transition-colors ${isActive && !location.hash ? 'text-matcha-dark' : 'text-ink/80 hover:text-ink'
                     }`
                   }
                 >
@@ -219,7 +223,10 @@ export function Header() {
 
             <Link
               to="/contact"
-              className="group hidden items-center gap-2 rounded-full bg-matcha-dark px-5 py-2.5 text-sm font-medium text-cream shadow-soft ring-1 ring-cream/40 transition-colors duration-200 hover:bg-ink sm:inline-flex"
+              className={`group hidden items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium shadow-soft transition-colors duration-200 sm:inline-flex ${location.pathname === '/' && !isScrolled
+                  ? 'bg-cream text-matcha-dark hover:bg-apricot hover:text-ink'
+                  : 'bg-matcha-dark text-cream hover:bg-ink'
+                }`}
             >
               <span>Visit Café</span>
               <ArrowRight

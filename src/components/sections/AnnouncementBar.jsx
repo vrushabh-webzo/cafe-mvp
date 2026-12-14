@@ -6,7 +6,7 @@ export function AnnouncementBar() {
   return (
     <div
       aria-label="Today's hours and offer"
-      className="relative mt-20 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-matcha-light px-5 py-2.5 text-center text-fluid-sm text-ink"
+      className=" flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-matcha-light px-5 py-1.5 text-center text-fluid-sm text-ink"
     >
       <span className="font-semibold">{today}: {HOURS.open} – {HOURS.close}</span>
       <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-apricot" />

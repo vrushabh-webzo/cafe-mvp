@@ -53,7 +53,7 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-screen items-center overflow-hidden px-5 pb-28 pt-12 sm:px-8 lg:pt-16"
+     className="relative flex min-h-screen items-center overflow-hidden px-5 pb-24 pt-40 sm:px-8 sm:pt-36"
     >
       {/* Green blob */}
       <svg
@@ -123,7 +123,7 @@ export function HeroSection() {
           <motion.div
             animate={reducedMotion ? undefined : { y: [0, -12, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-            className="aspect-square w-full max-w-[300px] overflow-hidden rounded-full border-[6px] border-cream shadow-elevated sm:max-w-[400px] lg:max-w-[440px]"
+            className="aspect-square w-full max-w-[300px] overflow-hidden rounded-full border-[6px] border-cream shadow-elevated sm:max-w-[400px] lg:max-w-[410px]"
           >
             <SkeletonImage src={HERO_IMAGE} alt="Matcha latte in a ceramic cup" loading="eager" className="h-full w-full" />
           </motion.div>

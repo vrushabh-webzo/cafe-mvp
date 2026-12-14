@@ -14,6 +14,7 @@ export function Layout({ children }) {
   return (
     <div className="relative min-h-screen bg-cream text-ink">
       <ScrollProgress />
+      
       <div className="grain-overlay" aria-hidden="true" />
       <Header />
       <main id="main-content" className="relative">
