@@ -60,7 +60,7 @@ export function HeroSection() {
         aria-hidden="true"
         viewBox="0 0 600 640"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute -right-20 top-0 h-full w-[62%] max-w-[900px] text-matcha-dark"
+        className="pointer-events-none hidden lg:block absolute -right-20 top-0 h-full w-[62%] max-w-[900px] text-matcha-dark"
       >
         {/* Path extends past x=600 so the blob always bleeds to the right edge */}
         <path fill="currentColor" d="M720 0V640H600c-60 10-120-30-140-90-20-70 30-110-10-170-40-60-140-50-190-110-60-70-20-150 40-190 70-50 170-60 300-80z" />
@@ -76,7 +76,7 @@ export function HeroSection() {
       </div>
 
       {/* Spark lines */}
-      <div aria-hidden="true" className="absolute right-[34%] top-24 hidden gap-1 lg:flex">
+      <div aria-hidden="true" className="absolute right-[34%] top-40 hidden gap-1 lg:flex">
         {[-20, 0, 20].map((r) => (
           <span key={r} className="spark block h-7 w-[3px] rounded-full bg-apricot" style={{ transform: `rotate(${r}deg)` }} />
         ))}

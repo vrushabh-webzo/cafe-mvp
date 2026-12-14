@@ -20,7 +20,7 @@ export function FeaturesStrip() {
             viewport={{ once: true, margin: '-40px' }}
             transition={{ delay: i * 0.08, duration: 0.5 }}
             whileHover="hover"
-            className="flex items-center justify-center gap-3 px-3"
+            className="flex flex-col items-center justify-center gap-2 px-1 text-center sm:flex-row sm:gap-3 sm:px-3 sm:text-left"
           >
             <motion.span variants={{ hover: { y: -3, rotate: -6 } }} className="text-matcha-dark">
               <Icon className="h-8 w-8" strokeWidth={1.5} />

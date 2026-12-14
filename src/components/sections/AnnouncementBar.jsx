@@ -9,8 +9,8 @@ export function AnnouncementBar() {
       className=" flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-matcha-light px-5 py-1.5 text-center text-fluid-sm text-ink"
     >
       <span className="font-semibold">{today}: {HOURS.open} – {HOURS.close}</span>
-      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-apricot" />
-      <span>Free cardamom bun with any pour-over before 9:30 AM</span>
+      <span aria-hidden="true" className="h-1.5 w-1.5 roundhidden sm:inlineed-full bg-apricot" />
+      <span className="hidden sm:inline">Free cardamom bun with any pour-over before 9:30 AM</span>
     </div>
   )
 }

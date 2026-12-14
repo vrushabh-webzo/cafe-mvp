@@ -23,10 +23,10 @@ export function NewsletterSection() {
           <p className="mt-1 text-sm text-cream/80">Get updates on new drinks, offers and more!</p>
         </div>
         <form onSubmit={submit} noValidate className="flex-1 md:pr-40">
-          <div className="flex overflow-hidden rounded-full bg-cream">
+          <div className="flex flex-col overflow-hidden rounded-card bg-cream sm:flex-row sm:rounded-full">
             <label htmlFor="nl-email" className="sr-only">Your email address</label>
             <input id="nl-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email address" disabled={done} className="min-w-0 flex-1 bg-transparent px-5 py-3 text-sm text-ink placeholder:text-ink/50 focus:outline-none" />
-            <button type="submit" disabled={done} className="flex items-center gap-2 bg-apricot px-6 text-sm font-medium text-ink transition hover:brightness-95">
+            <button type="submit" disabled={done} className="flex items-center justify-center gap-2 bg-apricot px-6 py-3 text-sm font-medium text-ink transition hover:brightness-95">
               {done ? <><Check className="h-4 w-4" /> You&rsquo;re in!</> : 'Subscribe →'}
             </button>
           </div>

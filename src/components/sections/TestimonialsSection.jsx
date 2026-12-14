@@ -31,10 +31,10 @@ export function TestimonialsSection() {
           </h2>
         </div>
         <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
-          <div className="flex items-center gap-4">
-            <div className="min-h-[120px] flex-1 overflow-hidden rounded-card border border-matcha-dark/10 bg-cream-deep/50 p-5" aria-live="polite">
+          <div className="flex flex-col items-center gap-4 sm:flex-row">
+            <div className="min-h-[120px] w-full sm:w-auto sm:flex-1 overflow-hidden rounded-card border border-matcha-dark/10 bg-cream-deep/50 p-5" aria-live="polite">
               <AnimatePresence mode="wait">
-                <motion.figure key={i} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.35 }} className="flex items-center gap-5">
+                <motion.figure key={i} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.35 }} className="flex flex-col items-center gap-4 text-center sm:flex-row sm:gap-5 sm:text-left">
                   <img src={r.img} alt={r.name} loading="lazy" className="h-20 w-20 shrink-0 rounded-full object-cover" />
                   <blockquote>
                     <p className="text-ink">&ldquo;{r.quote}&rdquo;</p>

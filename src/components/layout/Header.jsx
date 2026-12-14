@@ -265,7 +265,7 @@ export function Header() {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="fixed inset-0 z-30 flex flex-col justify-between bg-cream/95 px-6 pb-10 pt-28 backdrop-blur-lg lg:hidden"
+            className="fixed inset-0 z-30 flex flex-col justify-between bg-cream/95 gap-8 overflow-y-auto px-6 pb-10 pt-28 backdrop-blur-lg lg:hidden"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-3.5">
               {NAV_LINKS.map((item) => (
