@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { HandUnderline } from '../ui/HandUnderline'
 
-const REVIEWS = [
+export const REVIEWS = [
   { name: 'Sarah M.', quote: 'Matcha & Cream is my happy place! The coffee is amazing and the vibe is just perfect.', img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80' },
   { name: 'Daniel R.', quote: 'The iced matcha latte is the best in town, and the staff always make you feel welcome.', img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80' },
   { name: 'Priya K.', quote: 'Quiet, bright and cozy. I come here to work and always leave in a better mood.', img: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80' },

@@ -15,6 +15,7 @@ const AboutPage = lazy(() => import('./pages/AboutPage'))
 const ContactPage = lazy(() => import('./pages/ContactPage'))
 const WishlistPage = lazy(() => import('./pages/WishlistPage'))
 const GalleryPage = lazy(() => import('./pages/GalleryPage'))
+const ReviewsPage = lazy(() => import('./pages/ReviewsPage'))
 
 function PageFallback() {
   return (
@@ -59,6 +60,7 @@ function AnimatedRoutes() {
               <Route path="/checkout" element={<CheckoutPage />} />
               <Route path="/order-success" element={<OrderSuccessPage />} />
               <Route path="/gallery" element={<GalleryPage />} />
+              <Route path="/reviews" element={<ReviewsPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
               <Route path="/wishlist" element={<WishlistPage />} />

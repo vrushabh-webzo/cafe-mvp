@@ -17,7 +17,8 @@ const NAV_LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Menu', to: '/menu' },
   { label: 'About', to: '/about' },
-{ label: 'Gallery', to: '/gallery' },
+  { label: 'Gallery', to: '/gallery' },
+  { label: 'Reviews', to: '/reviews' },
   { label: 'Reviews', to: '/#reviews' },
   { label: 'Contact', to: '/contact' },
 ]
@@ -120,8 +121,8 @@ export function Header() {
     <>
       <header
         className={`fixed left-0 right-0 top-0 z-40 border-b transition-all duration-300 ${isScrolled || isMobileMenuOpen
-            ? 'border-cream/30 bg-cream/70 shadow-header backdrop-blur-xl'
-            : 'border-transparent bg-transparent shadow-none backdrop-blur-none'
+          ? 'border-cream/30 bg-cream/70 shadow-header backdrop-blur-xl'
+          : 'border-transparent bg-transparent shadow-none backdrop-blur-none'
           }`}
       >
         <div
@@ -224,8 +225,8 @@ export function Header() {
             <Link
               to="/contact"
               className={`group hidden items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium shadow-soft transition-colors duration-200 sm:inline-flex ${location.pathname === '/' && !isScrolled
-                  ? 'bg-cream text-matcha-dark hover:bg-apricot hover:text-ink'
-                  : 'bg-matcha-dark text-cream hover:bg-ink'
+                ? 'bg-cream text-matcha-dark hover:bg-apricot hover:text-ink'
+                : 'bg-matcha-dark text-cream hover:bg-ink'
                 }`}
             >
               <span>Visit Café</span>
