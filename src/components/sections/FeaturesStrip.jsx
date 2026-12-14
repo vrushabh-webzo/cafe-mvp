@@ -1,11 +1,11 @@
-import { Coffee, Heart, Leaf, Smile } from 'lucide-react'
+import { CalendarDays, Coffee, Leaf, Star } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 const FEATURES = [
-  { icon: Leaf, title: 'Fresh Ingredients', text: 'Always Organic' },
-  { icon: Coffee, title: 'Premium Coffee', text: 'Bean to Cup' },
-  { icon: Heart, title: 'Cozy Ambience', text: 'Relax & Unwind' },
-  { icon: Smile, title: 'Friendly Service', text: 'With a Smile' },
+  { icon: CalendarDays, title: '8+ Years', text: 'Serving coffee' },
+  { icon: Star, title: '4.8 Rating', text: 'From our guests' },
+  { icon: Coffee, title: 'House Blend', text: 'Small-batch roast' },
+  { icon: Leaf, title: 'Uji Matcha', text: 'Stone-ground' },
 ]
 
 export function FeaturesStrip() {

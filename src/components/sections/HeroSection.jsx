@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useSelector } from 'react-redux'
 import { motion } from 'framer-motion'
-import { Play } from 'lucide-react'
+import { MapPin } from 'lucide-react'
 import { gsap } from '../../lib/gsap'
 import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
 import { HeroActionButton } from '../ui/HeroActionButton'
@@ -53,7 +53,7 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-screen items-center overflow-hidden px-5 pb-28 pt-28 sm:px-8 lg:pt-32"
+      className="relative flex min-h-screen items-center overflow-hidden px-5 pb-28 pt-12 sm:px-8 lg:pt-16"
     >
       {/* Green blob */}
       <svg
@@ -109,11 +109,12 @@ export function HeroSection() {
           <p className="mt-4 text-fluid-body text-ink/75">
             Fresh coffee, delicious treats and a calm vibe, perfect for your everyday break.
           </p>
+          <p className="mt-4 flex items-center gap-2 text-sm font-medium text-matcha-dark">
+            <MapPin className="h-4 w-4" aria-hidden="true" /> 418 Alder Grove Lane, Portland
+          </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <HeroActionButton to="/menu" variant="primary">Explore Menu →</HeroActionButton>
-            <button type="button" className="inline-flex items-center gap-2 rounded-full border border-matcha-dark/40 px-6 py-3 text-sm font-medium text-matcha-dark transition hover:bg-matcha-dark hover:text-cream">
-              <Play className="h-4 w-4" aria-hidden="true" /> Watch Video
-            </button>
+            <HeroActionButton to="/#menu" variant="primary">See the menu</HeroActionButton>
+            <HeroActionButton to="/#visit" variant="secondary">Find us</HeroActionButton>
           </div>
         </div>
 

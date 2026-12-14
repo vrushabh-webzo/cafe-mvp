@@ -1,21 +1,16 @@
-import { ANNOUNCEMENT_ITEMS } from '../../data/home'
+import { HOURS } from '../../lib/config'
 
 export function AnnouncementBar() {
-  const repeated = [...ANNOUNCEMENT_ITEMS, ...ANNOUNCEMENT_ITEMS]
+  const today = new Date().toLocaleDateString('en-US', { weekday: 'long' })
 
   return (
     <div
-      aria-label="Cafe hours and daily offer"
-      className="relative mt-20 overflow-hidden bg-matcha-light/65 py-2.5 text-fluid-sm text-ink"
+      aria-label="Today's hours and offer"
+      className="relative mt-20 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-matcha-light px-5 py-2.5 text-center text-fluid-sm text-ink"
     >
-      <div className="announcement-track flex w-max items-center gap-10 whitespace-nowrap">
-        {repeated.map((item, idx) => (
-          <span key={`${item}-${idx}`} className="inline-flex items-center gap-10">
-            <span className="font-medium text-ink/85">{item}</span>
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-apricot" />
-          </span>
-        ))}
-      </div>
+      <span className="font-semibold">{today}: {HOURS.open} – {HOURS.close}</span>
+      <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-apricot" />
+      <span>Free cardamom bun with any pour-over before 9:30 AM</span>
     </div>
   )
 }

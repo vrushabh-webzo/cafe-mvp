@@ -117,13 +117,13 @@ export function Header() {
 
   return (
     <>
-      <header
-        className={`fixed left-0 right-0 top-0 z-40 transition-colors duration-300 ${
-          isScrolled || isMobileMenuOpen
-            ? 'bg-cream/90 shadow-header backdrop-blur-md'
-            : 'bg-transparent'
-        }`}
-      >
+<header
+  className={`fixed left-0 right-0 top-0 z-40 border-b transition-all duration-300 ${
+    isScrolled || isMobileMenuOpen
+      ? 'border-cream/30 bg-cream/70 shadow-header backdrop-blur-xl'
+      : 'border-transparent bg-transparent shadow-none backdrop-blur-none'
+  }`}
+>
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
           {/* Logo left: leaf icon + two-line serif lockup */}
           <Link
@@ -186,7 +186,7 @@ export function Header() {
 
           {/* Right actions */}
           <div className="flex items-center gap-2 sm:gap-2.5">
-            <Link
+            {/* <Link
               to="/wishlist"
               aria-label="Saved favorites"
               className="hidden h-10 w-10 items-center justify-center rounded-full text-ink/80 transition-all duration-200 hover:-translate-y-0.5 hover:bg-matcha-light/70 hover:text-ink lg:inline-flex"
@@ -215,7 +215,7 @@ export function Header() {
                   </motion.span>
                 )}
               </AnimatePresence>
-            </button>
+            </button> */}
 
             <Link
               to="/contact"

@@ -14,3 +14,5 @@ export const CURRENCY = {
 export function formatPrice(amount) {
   return `${CURRENCY.symbol}${Number(amount).toFixed(2)}`
 }
+
+export const HOURS = { open: '7:00 AM', close: '6:00 PM' }

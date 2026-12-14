@@ -5,11 +5,12 @@ import { ScrollProgress } from './ScrollProgress'
 import { CartDrawer } from '../ui/CartDrawer'
 import { ToastContainer } from '../ui/Toast'
 import { useLenis } from '../../hooks/useLenis'
+import { useHashScroll } from '../../hooks/useHashScroll'
 
 export function Layout({ children }) {
   const location = useLocation()
   useLenis(location.pathname)
-
+  useHashScroll()
   return (
     <div className="relative min-h-screen bg-cream text-ink">
       <ScrollProgress />
