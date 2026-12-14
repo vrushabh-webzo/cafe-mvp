@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #FBF4E6;
+    color: #1F2A22;
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: #FBF4E6;
+    color: #1F2A22;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    max-width: 65ch;
+  }
+
+  ::selection {
+    background-color: #F2A65A;
+    color: #1E2A24;
+  }
+
+  :focus-visible {
+    outline: 2px solid #3E5F44;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+/* Custom warm scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FBF4E6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(62, 95, 68, 0.3);
+  border-radius: 9999px;
+  border: 2px solid #FBF4E6;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(62, 95, 68, 0.5);
+}
+
+/* Subtle paper grain texture overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Header link left-to-right underline draw */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after,
+.nav-link-underline[data-active='true']::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link-underline::after {
+    transition: none;
+  }
+
+  .announcement-track {
+    animation: none;
+  }
+}
+
+@keyframes marquee-slow {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.announcement-track {
+  animation: marquee-slow 34s linear infinite;
+}
+
+.announcement-track:hover {
+  animation-play-state: paused;
+}
+
+/* Hero decorations */
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes spark-pulse { 0%, 100% { opacity: 0.35; scale: 0.9; } 50% { opacity: 1; scale: 1.1; } }
+.spin-slow { animation: spin-slow 22s linear infinite; }
+.spark { animation: spark-pulse 2.4s ease-in-out infinite; }
+.spark:nth-child(2) { animation-delay: 0.3s; }
+.spark:nth-child(3) { animation-delay: 0.6s; }
+@media (prefers-reduced-motion: reduce) { .spin-slow, .spark { animation: none; } }
