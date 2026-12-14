@@ -3,7 +3,7 @@ import { Facebook, Instagram, Leaf, Pin, Youtube } from 'lucide-react'
 import { BRAND } from '../../lib/config'
 
 const LINKS = [
-  ['Home', '/'], ['Menu', '/menu'], ['About', '/about'], ['Gallery', '/#gallery'], ['Reviews', '/#reviews'], ['Contact', '/contact'],
+  ['Home', '/'], ['Menu', '/menu'], ['About', '/about'], ['Gallery', '/gallery'], ['Reviews', '/#reviews'], ['Contact', '/contact'],
 ]
 const SOCIAL = [[Instagram, 'Instagram'], [Facebook, 'Facebook'], [Youtube, 'YouTube'], [Pin, 'Pinterest']]
 
