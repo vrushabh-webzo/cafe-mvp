@@ -1,6 +1,8 @@
 import { Instagram } from 'lucide-react'
+import { motion } from 'framer-motion'
 import { Reveal } from '../ui/Reveal'
 import { SkeletonImage } from '../ui/SkeletonImage'
+import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
 
 // Change this to your real page
 const INSTAGRAM_URL = 'https://www.instagram.com/'
@@ -18,6 +20,8 @@ const PHOTOS = [
 ]
 
 export function GallerySection() {
+  const reducedMotion = usePrefersReducedMotion()
+
   return (
     <section id="gallery" className="scroll-mt-20 px-5 py-16 sm:px-8">
       <div className="mx-auto max-w-7xl">
@@ -31,13 +35,21 @@ export function GallerySection() {
           </a>
         </Reveal>
         <ul className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-3">
-          {PHOTOS.map((p) => (
-            <li key={p.label} className="group relative overflow-hidden rounded-card shadow-soft">
-              <SkeletonImage src={p.src} alt={p.alt} className="aspect-[4/3]" imgClassName="group-hover:!scale-105" />
+          {PHOTOS.map((p, i) => (
+            <motion.li
+              key={p.label}
+              initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ delay: i * 0.06, duration: reducedMotion ? 0 : 0.45 }}
+              whileHover={reducedMotion ? undefined : { y: -5 }}
+              className="group relative overflow-hidden rounded-card shadow-soft transition-shadow duration-300 hover:shadow-elevated"
+            >
+              <SkeletonImage src={p.src} alt={p.alt} className="aspect-[4/3]" imgClassName="motion-safe:group-hover:!scale-105" />
               <span className="absolute bottom-3 left-3 rounded-full bg-cream/90 px-3 py-1 text-xs font-medium text-ink">
                 {p.label}
               </span>
-            </li>
+            </motion.li>
           ))}
         </ul>
       </div>

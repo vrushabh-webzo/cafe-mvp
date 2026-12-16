@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Check, Leaf } from 'lucide-react'
+import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
 
 export function NewsletterSection() {
+  const reducedMotion = usePrefersReducedMotion()
   const [email, setEmail] = useState('')
   const [error, setError] = useState('')
   const [done, setDone] = useState(false)
@@ -16,7 +18,7 @@ export function NewsletterSection() {
 
   return (
     <section className="px-5 pb-20 pt-8 sm:px-8">
-      <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ type: 'spring', stiffness: 90, damping: 14 }} className="relative mx-auto flex max-w-7xl flex-col gap-6 overflow-hidden rounded-card-lg bg-matcha-dark px-6 py-8 text-cream md:flex-row md:items-center md:px-10">
+      <motion.div initial={reducedMotion ? false : { opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} whileHover={reducedMotion ? undefined : { y: -4 }} viewport={{ once: true }} transition={{ type: 'spring', stiffness: 90, damping: 14 }} className="relative mx-auto flex max-w-7xl flex-col gap-6 overflow-hidden rounded-card-lg bg-matcha-dark px-6 py-8 text-cream shadow-card transition-shadow hover:shadow-elevated md:flex-row md:items-center md:px-10">
         <Leaf aria-hidden="true" className="hidden h-16 w-16 shrink-0 text-cream/40 md:block" strokeWidth={1} />
         <div className="md:max-w-xs">
           <h2 className="text-fluid-h3 font-medium">Stay in the Loop</h2>

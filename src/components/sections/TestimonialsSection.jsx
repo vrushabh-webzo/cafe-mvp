@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { HandUnderline } from '../ui/HandUnderline'
+import { Reveal } from '../ui/Reveal'
 
 export const REVIEWS = [
   { name: 'Sarah M.', quote: 'Matcha & Cream is my happy place! The coffee is amazing and the vibe is just perfect.', img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80' },
@@ -23,7 +24,7 @@ export function TestimonialsSection() {
   const r = REVIEWS[i]
   return (
     <section id="reviews" className="px-5 py-16 sm:px-8">
-      <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[4fr_8fr]">
+      <Reveal className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-[4fr_8fr]">
         <div>
           <p className="text-sm font-medium tracking-[0.14em] text-matcha-dark">TESTIMONIALS</p>
           <h2 className="mt-3 text-fluid-h2 font-semibold text-ink">
@@ -32,7 +33,7 @@ export function TestimonialsSection() {
         </div>
         <div onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
           <div className="flex flex-col items-center gap-4 sm:flex-row">
-            <div className="min-h-[120px] w-full sm:w-auto sm:flex-1 overflow-hidden rounded-card border border-matcha-dark/10 bg-cream-deep/50 p-5" aria-live="polite">
+            <div className="min-h-[120px] w-full overflow-hidden rounded-card border border-matcha-dark/10 bg-cream-deep/50 p-5 transition-shadow duration-300 hover:shadow-card sm:w-auto sm:flex-1" aria-live="polite">
               <AnimatePresence mode="wait">
                 <motion.figure key={i} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.35 }} className="flex flex-col items-center gap-4 text-center sm:flex-row sm:gap-5 sm:text-left">
                   <img src={r.img} alt={r.name} loading="lazy" className="h-20 w-20 shrink-0 rounded-full object-cover" />
@@ -54,7 +55,7 @@ export function TestimonialsSection() {
             ))}
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   )
 }

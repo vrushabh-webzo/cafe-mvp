@@ -60,11 +60,16 @@ export default function MenuPage() {
       {/* Item cards */}
       <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((p) => (
-          <li key={p.id} className="flex flex-col overflow-hidden rounded-card bg-cream-deep/60 shadow-soft transition-shadow hover:shadow-elevated">
-            <SkeletonImage src={p.image} alt={p.name} className="aspect-[4/3]" />
+          <li key={p.id} className="group flex flex-col overflow-hidden rounded-card bg-cream-deep/60 shadow-soft transition-[transform,box-shadow] duration-300 ease-out hover:shadow-elevated motion-safe:hover:-translate-y-1.5">
+            <SkeletonImage
+              src={p.image}
+              alt={p.name}
+              className="aspect-[4/3]"
+              imgClassName="motion-safe:group-hover:scale-105"
+            />
             <div className="flex flex-1 flex-col p-5">
               <div className="flex items-start justify-between gap-3">
-                <h2 className="text-fluid-h3 font-medium text-ink">{p.name}</h2>
+                <h2 className="text-fluid-h3 font-medium text-ink transition-colors duration-300 group-hover:text-matcha-dark">{p.name}</h2>
                 <span className="font-semibold text-matcha-dark">{formatPrice(p.price)}</span>
               </div>
               <p className="mt-2 text-fluid-sm text-ink/75">{p.description}</p>
@@ -80,8 +85,8 @@ export default function MenuPage() {
                   </span>
                 )}
               </div>
-              <a href={askLink(p.name)} className="mt-auto pt-5 text-sm font-medium text-matcha-dark hover:text-ink">
-                Ask about availability →
+              <a href={askLink(p.name)} className="mt-auto pt-5 text-sm font-medium text-matcha-dark transition-colors hover:text-ink">
+                Ask about availability <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
               </a>
             </div>
           </li>

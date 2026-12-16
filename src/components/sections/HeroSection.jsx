@@ -50,6 +50,8 @@ export function HeroSection() {
     return () => ctx.revert()
   }, [reducedMotion])
 
+  const introVisible = preloaderDone || reducedMotion
+
   return (
     <section
       ref={sectionRef}
@@ -91,7 +93,14 @@ export function HeroSection() {
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-12 lg:gap-8">
         <div className="lg:col-span-6">
-          <p className="mb-4 text-sm font-medium tracking-[0.14em] text-matcha-dark">GOOD COFFEE. GOOD MOOD.</p>
+          <motion.p
+            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={introVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+            transition={{ duration: reducedMotion ? 0 : 0.5, delay: reducedMotion ? 0 : 0.1, ease: 'easeOut' }}
+            className="mb-4 text-sm font-medium tracking-[0.14em] text-matcha-dark"
+          >
+            GOOD COFFEE. GOOD MOOD.
+          </motion.p>
           <h1 ref={headlineRef} aria-label="Matcha & Cream, your cozy café spot" className="font-display text-ink">
             <span className="block overflow-hidden pb-1">
               <span data-hero-line className="block text-fluid-hero font-bold">Matcha &amp; Cream</span>
@@ -106,23 +115,43 @@ export function HeroSection() {
               </span>
             </span>
           </h1>
-          <p className="mt-4 text-fluid-body text-ink/75">
+          <motion.p
+            initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+            animate={introVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+            transition={{ duration: reducedMotion ? 0 : 0.55, delay: reducedMotion ? 0 : 0.35, ease: 'easeOut' }}
+            className="mt-4 text-fluid-body text-ink/75"
+          >
             Fresh coffee, delicious treats and a calm vibe, perfect for your everyday break.
-          </p>
-          <p className="mt-4 flex items-center gap-2 text-sm font-medium text-matcha-dark">
+          </motion.p>
+          <motion.p
+            initial={reducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={introVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+            transition={{ duration: reducedMotion ? 0 : 0.5, delay: reducedMotion ? 0 : 0.45, ease: 'easeOut' }}
+            className="mt-4 flex items-center gap-2 text-sm font-medium text-matcha-dark"
+          >
             <MapPin className="h-4 w-4" aria-hidden="true" /> 418 Alder Grove Lane, Portland
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-4">
+          </motion.p>
+          <motion.div
+            initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+            animate={introVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+            transition={{ duration: reducedMotion ? 0 : 0.55, delay: reducedMotion ? 0 : 0.55, ease: 'easeOut' }}
+            className="mt-9 flex flex-wrap items-center gap-4"
+          >
             <HeroActionButton to="/#menu" variant="primary">See the menu</HeroActionButton>
             <HeroActionButton to="/#visit" variant="secondary">Find us</HeroActionButton>
-          </div>
+          </motion.div>
         </div>
 
         {/* Cup photo inside the blob, gently floating */}
         <div className="flex justify-center lg:col-span-6">
           <motion.div
             animate={reducedMotion ? undefined : { y: [0, -12, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+            transition={{
+              y: { duration: 5, repeat: Infinity, ease: 'easeInOut' },
+              scale: { duration: 0.3 },
+              rotate: { duration: 0.3 },
+            }}
+            whileHover={reducedMotion ? undefined : { scale: 1.04, rotate: 1 }}
             className="aspect-square w-full max-w-[300px] overflow-hidden rounded-full border-[6px] border-cream shadow-elevated sm:max-w-[400px] lg:max-w-[410px]"
           >
             <SkeletonImage src={HERO_IMAGE} alt="Matcha latte in a ceramic cup" loading="eager" className="h-full w-full" />
