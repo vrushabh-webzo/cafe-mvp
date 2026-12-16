@@ -26,7 +26,7 @@ export function AboutSection() {
     <section id="about" className="px-5 py-16 sm:px-8">
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2">
         <div ref={frameRef} className="group aspect-[4/3] overflow-hidden rounded-card-lg shadow-card transition-shadow duration-300 hover:shadow-elevated">
-          <SkeletonImage src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80" alt="Cozy cafe interior with plants and warm lighting" className="h-full w-full" imgClassName="motion-safe:group-hover:scale-105" />
+          <SkeletonImage src="/images/02%20Story%20-%20cafe%20interior.jpg" alt="Warm café interior with vintage decor" className="h-full w-full" imgClassName="motion-safe:group-hover:scale-105" />
         </div>
         <Reveal>
           <p className="text-sm font-medium tracking-[0.14em] text-matcha-dark">ABOUT US</p>

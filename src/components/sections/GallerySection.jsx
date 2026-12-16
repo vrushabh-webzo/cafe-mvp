@@ -7,16 +7,13 @@ import { usePrefersReducedMotion } from '../../hooks/useMediaQuery'
 // Change this to your real page
 const INSTAGRAM_URL = 'https://www.instagram.com/'
 
-const url = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=700&q=80`
-
-// Machine and people photos: add your own files to public/images
 const PHOTOS = [
-  { label: 'Food', src: url('1541519227354-08fa5d50c44d'), alt: 'Toast on a plate' },
-  { label: 'Coffee', src: url('1509042239860-f550ce710b93'), alt: 'Latte art' },
-  { label: 'Interior', src: url('1554118811-1e0d58224f24'), alt: 'Café interior' },
-    { label: 'Machines', src: url('1461963040894-7ee721035376'), alt: 'Espresso machine' },
-  { label: 'People', src: url('1543269865-cbf427effbad'), alt: 'Friends at a coffee shop' },
-  { label: 'Bakes', src: url('1509440159596-0249088772ff'), alt: 'Fresh bakes' },
+  { label: 'Food', src: '/images/06%20Menu%20-%20avo%20halloumi%20sourdough.jpg', alt: 'Avocado and halloumi sourdough' },
+  { label: 'Coffee', src: '/images/17%20Gallery%20-%20lattes%20from%20above.jpg', alt: 'Latte art viewed from above' },
+  { label: 'Interior', src: '/images/18%20Gallery%20-%20mural%20corner.jpg', alt: 'Colorful café mural' },
+  { label: 'Laundry', src: '/images/19%20Gallery%20-%20washing%20machine.jpg', alt: 'Washing machines at the café' },
+  { label: 'People', src: '/images/15%20Gallery%20-%20friends.jpg', alt: 'Friends sharing coffee' },
+  { label: 'Bakes', src: '/images/20%20Gallery%20-%20bakery%20counter.jpg', alt: 'Fresh pastries at the bakery counter' },
 ]
 
 export function GallerySection() {

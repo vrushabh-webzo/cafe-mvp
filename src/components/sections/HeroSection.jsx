@@ -8,9 +8,7 @@ import { HeroActionButton } from '../ui/HeroActionButton'
 import { HandUnderline } from '../ui/HandUnderline'
 import { SkeletonImage } from '../ui/SkeletonImage'
 
-// Swap this for your own photo, e.g. '/images/hero-cup.png' in /public/images
-const HERO_IMAGE =
-  'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=1000&q=80'
+const HERO_IMAGE = '/images/01%20Hero%20-%20brunch%20table.jpg'
 
 export function HeroSection() {
   const sectionRef = useRef(null)

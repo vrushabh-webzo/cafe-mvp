@@ -34,7 +34,7 @@ export function NewsletterSection() {
           </div>
           {error && <p role="alert" className="mt-2 text-sm text-apricot">{error}</p>}
         </form>
-        <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=400&q=80" alt="" loading="lazy" className="hidden h-40 w-40 rounded-full object-cover md:absolute md:-bottom-6 md:right-6 md:block" />
+        <img src="/images/21%20Order%20ahead%20-%20latte%20pour.jpg" alt="" loading="lazy" className="hidden h-40 w-40 rounded-full object-cover md:absolute md:-bottom-6 md:right-6 md:block" />
       </motion.div>
     </section>
   )

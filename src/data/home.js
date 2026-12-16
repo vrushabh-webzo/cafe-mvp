@@ -20,12 +20,12 @@ export const STORY_CONTENT = {
   tags: ['Locally sourced', 'Kids and dogs welcome'],
   photos: [
     {
-      src: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80',
-      alt: 'Pour-over coffee and warm morning light at Matcha & Cream',
+      src: '/images/14%20Gallery%20-%20latte%20croissant%20book.jpg',
+      alt: 'Coffee and a croissant beside a book',
     },
     {
-      src: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80',
-      alt: 'Freshly steamed latte art served in ceramic',
+      src: '/images/03%20Story%20-%20barista.jpg',
+      alt: 'Barista preparing a café drink',
     },
   ],
   stats: [
